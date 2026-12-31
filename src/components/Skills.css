@@ -1,0 +1,91 @@
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Each row */
+.skill-group {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+}
+.skill-group:first-child { border-top: 1px solid var(--border); }
+
+/* Featured and wide — same row layout, no special treatment */
+.skill-group--featured,
+.skill-group--wide {
+  grid-column: unset;
+}
+
+/* Left: category label */
+.skill-category {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.skill-icon { font-size: 22px; }
+
+.skill-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  display: inline-block;
+  width: fit-content;
+  margin-top: 2px;
+}
+
+/* Right: tags */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+}
+
+/* All tags — flat rectangular chips */
+.skill-tag {
+  font-size: 19px;
+  color: var(--text);
+  background: #f1f5f9;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  transition: color 0.15s, background 0.15s;
+  line-height: 1.4;
+}
+.skill-tag:hover {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.skill-tag--primary {
+  color: var(--text);
+  font-weight: 500;
+  background: #e8edf2;
+  font-size: 19px;
+}
+
+@media (max-width: 700px) {
+  .skill-group {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .skill-category { flex-direction: row; align-items: center; gap: 8px; }
+}

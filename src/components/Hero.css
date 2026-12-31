@@ -1,0 +1,208 @@
+.hero {
+  display: flex;
+  align-items: flex-start;
+  padding: 120px 0 80px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.55s ease forwards;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.hero-content { flex: 1; min-width: 0; max-width: 680px; }
+
+/* Greeting */
+.hero-greeting {
+  font-size: 19px;
+  color: var(--text);
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+.wave {
+  display: inline-block;
+  animation: wave-hand 2.5s ease-in-out infinite;
+  transform-origin: 70% 80%;
+}
+@keyframes wave-hand {
+  0%, 60%, 100% { transform: rotate(0deg);  }
+  10%           { transform: rotate(14deg); }
+  20%           { transform: rotate(-8deg); }
+  30%           { transform: rotate(14deg); }
+  40%           { transform: rotate(-4deg); }
+  50%           { transform: rotate(10deg); }
+}
+
+/* Name */
+.hero-name {
+  font-size: clamp(3rem, 5.8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+/* Rotating role */
+.hero-role-wrap {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 28px;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-role-prefix { color: var(--text-muted); }
+.hero-role-word {
+  color: var(--accent);
+  font-weight: 700;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.role-fade-in  { opacity: 1; transform: translateY(0); }
+.role-fade-out { opacity: 0; transform: translateY(-6px); }
+
+/* Bio */
+.hero-bio {
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.85;
+  margin-bottom: 32px;
+}
+
+/* Tags */
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.hero-tag {
+  font-size: 19px;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 20px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.hero-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* CTA */
+.hero-cta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 13px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.btn-secondary {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 500;
+  padding: 13px 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.btn-ghost {
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 500;
+  padding: 13px 20px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.btn-ghost:hover { color: var(--text); text-decoration: none; }
+
+/* Photo */
+.hero-photo {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.hero-photo-ring {
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+.hero-photo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 19px;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+.hero-pill-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34,197,94,0.5);
+  animation: dot-pulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@media (max-width: 860px) {
+  .hero-inner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 36px;
+  }
+  .hero-photo-ring { width: 160px; height: 160px; }
+}
+@media (max-width: 600px) {
+  .hero-name { font-size: 2.4rem; }
+  .hero-cta  { gap: 8px; }
+  .btn-ghost { display: none; }
+}

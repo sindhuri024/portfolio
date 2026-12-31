@@ -1,0 +1,71 @@
+.github-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.github-stats-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gh-img {
+  flex: 1;
+  min-width: 260px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: block;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.gh-img:hover {
+  border-color: rgba(56,189,248,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+}
+
+.repos-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.repos-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.repo-link {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.repo-link:hover {
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+.repo-pin-img {
+  display: block;
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.repo-link:hover .repo-pin-img {
+  border-color: rgba(56,189,248,0.35);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 640px) {
+  .github-stats-row { flex-direction: column; }
+  .gh-img { min-width: unset; }
+}
